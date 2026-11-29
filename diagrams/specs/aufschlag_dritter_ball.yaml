@@ -1,0 +1,12 @@
+title: Aufschlag und dritter Ball (diagonal)
+
+balls:
+  - from: A
+    to: B-RH-KURZ
+    shot: A↑
+  - from: B-RH-KURZ
+    to: A-VH-LANG
+    shot: RHB
+  - from: A-VH-LANG
+    to: B-VH-LANG
+    shot: VHT

@@ -1,0 +1,15 @@
+# VHT placement drill with two target zones on B's half
+title: VHT Platzierung mit Zielbereichen
+layout: per-ball
+
+balls:
+  - from: A-VH-LANG
+    to: B-VH-MITTE
+    shot: VHT
+  - from: A-VH-LANG
+    to: B-RH-MITTE
+    shot: VHT
+
+targets:
+  - B-VH-MITTE
+  - B-RH-MITTE
