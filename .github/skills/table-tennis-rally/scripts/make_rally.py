@@ -282,41 +282,33 @@ def serve_start(tmpl, player, cx):
     return cx, ty - 30
 
 
-def apply_offset(p1, p2, dx):
-    """Shift an arrow horizontally by dx so parallel arrows don't overlap."""
-    if dx == 0:
-        return p1, p2
-    return ((p1[0] + dx, p1[1]), (p2[0] + dx, p2[1]))
+def label_side(prev_dir, cur_dir):
+    """Pick the label side that points away from the previous segment.
 
-
-def compute_offsets(tmpl, balls, warnings):
-    """Assign a horizontal offset (px) to every ball.
-
-    Balls that connect the same pair of grid cells (in either direction) share
-    a connection. The N arrows of one connection are spread horizontally with
-    spacing cell_width / (N + 2), centred on the connection's centre line
-    (N = 1 means no offset at all). Returns a list of x-offsets, one per ball.
+    At the start node the previous segment arrives along `prev_dir`; choosing
+    the side via sign(cross x dot) maximises the label's distance from it.
     """
-    infos = []
-    counts = {}
-    for i, ball in enumerate(balls):
-        fp, fs, fd = parse_position(ball["from"], allow_player_only=True)
-        tp, ts_, td = parse_position(ball["to"])
-        if fp == tp:
-            raise SpecError(f"ball {i + 1}: 'from' and 'to' are on the same half")
-        key = frozenset({(col_center(tmpl, fp, fs), row_center(tmpl, fp, fd)),
-                         (col_center(tmpl, tp, ts_), row_center(tmpl, tp, td))})
-        k = counts.get(key, 0)
-        counts[key] = k + 1
-        infos.append((key, k))
-        if k >= 4:
-            warnings.append(f"ball {i + 1}: more than 4 arrows share the same "
-                           f"connection; the diagram may look cluttered")
-    return [(k - (counts[key] - 1) / 2) * (tmpl.cell_w / (counts[key] + 2))
-            for key, k in infos]
+    if prev_dir is None:
+        return 1
+    cross = prev_dir[0] * cur_dir[1] - prev_dir[1] * cur_dir[0]
+    dot = prev_dir[0] * cur_dir[0] + prev_dir[1] * cur_dir[1]
+    return 1 if cross * dot > 0 else -1
 
 
-def ball_endpoints(tmpl, ball, index, warnings):
+def check_chain(balls, warnings):
+    """Warn when the rally path is broken (ball k+1 must start at ball k's end)."""
+    prev = None
+    for i, ball in enumerate(balls, 1):
+        start = parse_position(ball["from"], allow_player_only=True)
+        if prev is not None and start != prev:
+            warnings.append(f"ball {i}: starts at {'-'.join(start).lower()} but ball "
+                            f"{i - 1} ended at {'-'.join(prev).lower()} - the rally "
+                            f"path is disconnected")
+        prev = parse_position(ball["to"])
+
+
+def ball_segment(tmpl, ball, index, warnings):
+    """Compute the start/end points and shot of one ball segment."""
     shot = parse_shot(ball["shot"])
     fp, fs, fd = parse_position(ball["from"], allow_player_only=shot["kind"] == "serve")
     tp, ts_, td = parse_position(ball["to"])
@@ -331,6 +323,46 @@ def ball_endpoints(tmpl, ball, index, warnings):
             warnings.append(f"ball {index}: serve 'from' is not at LANG (baseline)")
         x1, y1 = serve_start(tmpl, fp, x1)
     return (x1, y1), (x2, y2), shot
+
+
+def node_cell(tmpl, node):
+    """Return the grid cell (x, y) containing the node, or None if outside."""
+    x, y = node
+    for rx, ry, rw, rh in tmpl.rects:
+        if rx <= x < rx + rw and ry <= y < ry + rh:
+            return (rx, ry)
+    return None
+
+
+def compute_node_offsets(tmpl, nodes, warnings):
+    """Horizontal offset per path node, so nodes sharing a cell stay apart.
+
+    All path nodes sitting in the same grid cell (arrivals and the rally
+    start alike) are spread horizontally with spacing cell_width / (N + 2),
+    centred on the cell centre; a single node per cell means no offset.
+    Serve start nodes lie outside the grid and are never offset.
+    """
+    by_cell = {}
+    for idx, node in enumerate(nodes):
+        cell = node_cell(tmpl, node)
+        if cell is None:
+            continue
+        by_cell.setdefault(cell, []).append(idx)
+    offsets = [0.0] * len(nodes)
+    for (rx, ry), idxs in by_cell.items():
+        n = len(idxs)
+        if n > 4:
+            warnings.append(f"{n} path nodes share the cell at ({rx}, {ry}); "
+                            f"the diagram may look cluttered")
+        for rank, idx in enumerate(idxs):
+            offsets[idx] = (rank - (n - 1) / 2) * (tmpl.cell_w / (n + 2))
+    return offsets
+
+
+def ball_dir(p1, p2):
+    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+    length = math.hypot(dx, dy) or 1.0
+    return (dx / length, dy / length)
 
 
 # ------------------------------------------------------------ XML generation
@@ -428,14 +460,24 @@ def generate_numbered(tmpl, spec, balls, warnings):
     root = tmpl.mxroot
     for i, target in enumerate(spec["targets"], 1):
         add_target(root, tmpl, f"rally-target-{i}", target["cell"])
-    offsets = list(compute_offsets(tmpl, balls, warnings))
+    check_chain(balls, warnings)
+    # Build the node chain: one node per ball start, plus the final end node.
+    nodes = []
     for i, ball in enumerate(balls, 1):
-        start, end, shot = ball_endpoints(tmpl, ball, i, warnings)
-        start, end = apply_offset(start, end, offsets[i - 1])
-        label_side = -1 if offsets[i - 1] > 0 else 1
-        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, start, end)
+        start, end, shot = ball_segment(tmpl, ball, i, warnings)
+        nodes.append(start)
+    nodes.append(end)
+    # Offset nodes so several nodes in one cell stay horizontally apart.
+    offsets = compute_node_offsets(tmpl, nodes, warnings)
+    shifted = [(x + dx, y) for (x, y), dx in zip(nodes, offsets)]
+    prev_dir = None
+    for i, ball in enumerate(balls, 1):
+        start, end, shot = ball_segment(tmpl, ball, i, warnings)
+        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, shifted[i - 1], shifted[i])
+        cur_dir = ball_dir(start, end)
         add_label(root, f"rally-ball-{i}-label", ball_label(shot, ball, i, len(balls)),
-                  start, end, side=label_side)
+                  shifted[i - 1], shifted[i], side=label_side(prev_dir, cur_dir))
+        prev_dir = cur_dir
     tx, ty, tw, th = tmpl.table
     if spec.get("title"):
         add_vertex(root, "rally-title", spec["title"], TITLE_STYLE, tx, 0, tw, 32)
@@ -454,7 +496,7 @@ def generate_per_ball(tmpl, spec, balls, warnings):
         emit_table(root, tmpl, dx, suffix)
         for j, target in enumerate(spec["targets"], 1):
             add_target(root, tmpl, f"rally-t{i}-target-{j}", target["cell"], dx=dx)
-        start, end, shot = ball_endpoints(tmpl, ball, i, warnings)
+        start, end, shot = ball_segment(tmpl, ball, i, warnings)
         add_edge(root, f"rally-ball-{i}", ARROW_STYLE,
                  (start[0] + dx, start[1]), (end[0] + dx, end[1]))
         add_label(root, f"rally-ball-{i}-label", ball_label(shot, ball, i, len(balls)),

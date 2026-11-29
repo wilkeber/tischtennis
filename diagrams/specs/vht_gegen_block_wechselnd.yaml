@@ -1,0 +1,16 @@
+# Exercise 1, phase 3: B blocks alternately - first to A's middle, then to
+# A's forehand; A adapts and plays the VHT from where the ball arrives
+title: VHT gegen Block – Wechselnde Blockrichtung
+balls:
+  - from: A-VH-LANG
+    to: B-VH-LANG
+    shot: VHT
+  - from: B-VH-LANG
+    to: A-MITTE-LANG
+    shot: VHB
+  - from: A-MITTE-LANG
+    to: B-VH-LANG
+    shot: VHT
+  - from: B-VH-LANG
+    to: A-VH-LANG
+    shot: VHB

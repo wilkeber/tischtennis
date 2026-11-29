@@ -29,12 +29,15 @@ Positions are `<player>-<side>-<depth>`. `from` and `to` must be on different
 halves.
 
 Several balls may connect the same two cells (e.g. a serve and a later ball
-along the same line). In the `numbered` layout the generator spreads such
-arrows **horizontally**: for N arrows on one connection the spacing is
-`target cell width / (N + 2)`, centred on the connection's centre line
-(N = 1 means no offset). It supports up to 4 arrows per connection; more
-triggers a clutter warning - split the diagram (per-ball layout or several
-specs) instead.
+along the same line). The rally is drawn as one continuous path: consecutive
+balls share their node (ball k's end = ball k+1's start). When several path
+nodes fall into the same grid cell, they are spread horizontally with
+spacing `target cell width / (N + 2)` (N = nodes in that cell), so the lines
+of different shots stay distinguishable while remaining connected. More than
+4 nodes in one cell triggers a clutter warning. The generator also warns
+when ball k+1 does not start where ball k ended - if a rally splits
+(e.g. alternative variants in one diagram), prefer the per-ball layout or
+separate specs.
 
 ## Positions
 
