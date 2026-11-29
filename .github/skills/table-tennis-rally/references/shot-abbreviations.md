@@ -37,15 +37,17 @@ backhand - use `RH` for backhand.
 | `RHB` | Rückhand-Block |
 | `RHS` | Rückhand-Schupf |
 | `Block` | Block (side unspecified) |
-| `Aufschlag` | serve (used when the serve has no spin label) |
+| `Aufschlag` | serve (synonym of `A`) |
 
 ## Serve spin notation
 
-A serve label is `A` (Aufschlag) followed by a Unicode arrow in one of 8 directions,
-or `0` for no spin:
+A serve is always labeled `A` (Aufschlag). Optionally it is followed by a
+Unicode arrow in one of 8 directions, giving the spin; `A` alone means a serve
+with unspecified spin:
 
 | Label | Spin |
 |---|---|
+| `A` | serve (spin unspecified) |
 | `A↑` | topspin serve |
 | `A↗` | topspin + sidespin serve |
 | `A↖` | topspin + sidespin serve (opposite sidespin) |

@@ -42,7 +42,8 @@ CAPTION_STYLE = "text;html=1;align=center;verticalAlign=middle;fontSize=20;"
 NET_STYLE = "endArrow=none;html=1;rounded=0;strokeWidth=4;"
 MID_STYLE = "endArrow=none;html=1;strokeWidth=1;rounded=0;"
 
-BALL_KEYS = {"from", "to", "shot"}
+BALL_KEYS = {"from", "to", "shot", "repeat", "caption"}
+REQUIRED_BALL_KEYS = {"from", "to", "shot"}
 
 
 class SpecError(Exception):
@@ -116,12 +117,21 @@ def validate_spec(spec, warnings):
         raise SpecError(f"invalid layout '{spec.get('layout')}' (use 'numbered' or 'per-ball')")
     spec["layout"] = layout
     for i, ball in enumerate(spec["balls"], 1):
-        missing = BALL_KEYS - set(ball)
+        missing = REQUIRED_BALL_KEYS - set(ball)
         unknown = set(ball) - BALL_KEYS
         if unknown:
             raise SpecError(f"ball {i}: unknown field(s): {', '.join(sorted(unknown))}")
         if missing:
             raise SpecError(f"ball {i}: missing field(s): {', '.join(sorted(missing))}")
+        if "repeat" in ball:
+            try:
+                ball["repeat"] = int(ball["repeat"])
+            except ValueError:
+                raise SpecError(f"ball {i}: repeat must be a whole number")
+            if ball["repeat"] < 1:
+                raise SpecError(f"ball {i}: repeat must be 1 or more")
+        if ball.get("caption") and layout == "numbered":
+            warnings.append(f"ball {i}: caption is only shown in per-ball layout")
     for i, target in enumerate(spec["targets"], 1):
         if "cell" not in target or not target["cell"]:
             raise SpecError(f"target {i}: expected a position or 'cell: <position>'")
@@ -161,7 +171,7 @@ def parse_shot(shot):
     up = s.upper()
     if up in PLAIN_SHOTS:
         return {"kind": "shot", "label": "Block" if up == "BLOCK" else up}
-    if up == "AUFSCHLAG":
+    if up in ("AUFSCHLAG", "A"):
         return {"kind": "serve", "label": "A", "spin": None}
     if s[:1].upper() == "A" and len(s) >= 2 and s[1:] in SERVE_SPINS:
         return {"kind": "serve", "label": s, "spin": s[1:]}
@@ -179,6 +189,7 @@ class Template:
         self.rects = rects
         self.table_style = table_style
         self.cell_style = cell_style
+        self.cell_w = rects[0][2]
         tx, ty, tw, th = table
         self.cols = sorted({x + w / 2 for x, y, w, h in rects})
         rows = sorted({y + h / 2 for x, y, w, h in rects})
@@ -273,6 +284,40 @@ def serve_start(tmpl, player, cx):
     return cx, ty - 30
 
 
+def apply_offset(p1, p2, dx):
+    """Shift an arrow horizontally by dx so parallel arrows don't overlap."""
+    if dx == 0:
+        return p1, p2
+    return ((p1[0] + dx, p1[1]), (p2[0] + dx, p2[1]))
+
+
+def compute_offsets(tmpl, balls, warnings):
+    """Assign a horizontal offset (px) to every ball.
+
+    Balls that connect the same pair of grid cells (in either direction) share
+    a connection. The N arrows of one connection are spread horizontally with
+    spacing cell_width / (N + 2), centred on the connection's centre line
+    (N = 1 means no offset at all). Returns a list of x-offsets, one per ball.
+    """
+    infos = []
+    counts = {}
+    for i, ball in enumerate(balls):
+        fp, fs, fd = parse_position(ball["from"], allow_player_only=True)
+        tp, ts_, td = parse_position(ball["to"])
+        if fp == tp:
+            raise SpecError(f"ball {i + 1}: 'from' and 'to' are on the same half")
+        key = frozenset({(col_center(tmpl, fp, fs), row_center(tmpl, fp, fd)),
+                         (col_center(tmpl, tp, ts_), row_center(tmpl, tp, td))})
+        k = counts.get(key, 0)
+        counts[key] = k + 1
+        infos.append((key, k))
+        if k >= 4:
+            warnings.append(f"ball {i + 1}: more than 4 arrows share the same "
+                           f"connection; the diagram may look cluttered")
+    return [(k - (counts[key] - 1) / 2) * (tmpl.cell_w / (counts[key] + 2))
+            for key, k in infos]
+
+
 def ball_endpoints(tmpl, ball, index, warnings):
     shot = parse_shot(ball["shot"])
     fp, fs, fd = parse_position(ball["from"], allow_player_only=shot["kind"] == "serve")
@@ -286,9 +331,6 @@ def ball_endpoints(tmpl, ball, index, warnings):
     if shot["kind"] == "serve":
         if fd != "LANG":
             warnings.append(f"ball {index}: serve 'from' is not at LANG (baseline)")
-        if shot["spin"] is None:
-            warnings.append(f"ball {index}: serve 'Aufschlag' has no spin symbol "
-                            f"(prefer e.g. 'A↑', 'A↓')")
         x1, y1 = serve_start(tmpl, fp, x1)
     return (x1, y1), (x2, y2), shot
 
@@ -325,8 +367,10 @@ def add_badge(mxroot, cid, number, start, end):
     length = math.hypot(dx, dy) or 1.0
     ux, uy = dx / length, dy / length
     px, py = -uy, ux
-    bx = start[0] - ux * 18 + px * 34
-    by = start[1] - uy * 18 + py * 34
+    # 30 px along the arrow (past the arrowhead at its start) and 24 px
+    # sideways, keeping the badge on the outside of the line.
+    bx = start[0] - ux * 30 + px * 24
+    by = start[1] - uy * 30 + py * 24
     add_vertex(mxroot, cid, str(number), BADGE_STYLE, bx - 15, by - 15, 30, 30)
 
 
@@ -368,6 +412,13 @@ def strip_example_arrow(tmpl):
                 parent.remove(child)
 
 
+def ball_label(shot, ball):
+    text = shot["label"]
+    if ball.get("repeat") and ball["repeat"] > 1:
+        text = f"{text} {ball['repeat']}x"
+    return text
+
+
 def generate_numbered(tmpl, spec, balls, warnings):
     # The template's table, net, centre line and grid stay as they are;
     # only the example arrow is removed.
@@ -375,9 +426,12 @@ def generate_numbered(tmpl, spec, balls, warnings):
     root = tmpl.mxroot
     for i, target in enumerate(spec["targets"], 1):
         add_target(root, tmpl, f"rally-target-{i}", target["cell"])
+    offsets = list(compute_offsets(tmpl, balls, warnings))
     for i, ball in enumerate(balls, 1):
         start, end, shot = ball_endpoints(tmpl, ball, i, warnings)
-        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, start, end, label=shot["label"])
+        start, end = apply_offset(start, end, offsets[i - 1])
+        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, start, end,
+                 label=ball_label(shot, ball))
         if len(balls) >= 2:
             add_badge(root, f"rally-badge-{i}", i, start, end)
     tx, ty, tw, th = tmpl.table
@@ -400,8 +454,10 @@ def generate_per_ball(tmpl, spec, balls, warnings):
             add_target(root, tmpl, f"rally-t{i}-target-{j}", target["cell"], dx=dx)
         start, end, shot = ball_endpoints(tmpl, ball, i, warnings)
         add_edge(root, f"rally-ball-{i}", ARROW_STYLE,
-                 (start[0] + dx, start[1]), (end[0] + dx, end[1]), label=shot["label"])
-        add_vertex(root, f"rally-caption-{i}", f"Ball {i}", CAPTION_STYLE,
+                 (start[0] + dx, start[1]), (end[0] + dx, end[1]),
+                 label=ball_label(shot, ball))
+        caption = ball.get("caption") or f"Ball {i}"
+        add_vertex(root, f"rally-caption-{i}", caption, CAPTION_STYLE,
                    tx + dx, ty + th + 15, tw, 30)
     if spec.get("title"):
         add_vertex(root, "rally-title", spec["title"], TITLE_STYLE,

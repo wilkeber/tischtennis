@@ -22,9 +22,19 @@ anything unusual.
 | `from` | yes | position the ball is played **from** (server position for a serve) |
 | `to` | yes | position the ball is played **to** |
 | `shot` | yes | shot abbreviation or serve notation (see below) |
+| `repeat` | no | whole number n; the arrow label gets an `n x` suffix (e.g. `VHT 10x`) |
+| `caption` | no | per-ball layout only: replaces the default `Ball <n>` caption |
 
 Positions are `<player>-<side>-<depth>`. `from` and `to` must be on different
 halves.
+
+Several balls may connect the same two cells (e.g. a serve and a later ball
+along the same line). In the `numbered` layout the generator spreads such
+arrows **horizontally**: for N arrows on one connection the spacing is
+`target cell width / (N + 2)`, centred on the connection's centre line
+(N = 1 means no offset). It supports up to 4 arrows per connection; more
+triggers a clutter warning - split the diagram (per-ball layout or several
+specs) instead.
 
 ## Positions
 
@@ -66,9 +76,9 @@ See [shot-abbreviations.md](shot-abbreviations.md) for the official list. Summar
 
 - Side `VH`/`RH` with optional postfix `T` (Topspin), `K` (Konter), `B` (Block), `S` (Schupf): `VHT`, `RHT`, `VHB`, ...
 - `Block` (side unspecified)
-- `Aufschlag` (serve without spin notation) or serve notation `A` + spin symbol:
-  `A↑` topspin, `A↓` backspin, `A↗`/`A↖` topspin+sidespin, `A↘`/`A↙`
-  backspin+sidespin, `A→`/`A←` pure sidespin, `A0` no spin. Serve arrows start
+- `A` (serve, spin unspecified; `Aufschlag` is a synonym) or serve notation
+  `A` + spin symbol: `A↑` topspin, `A↓` backspin, `A↗`/`A↖` topspin+sidespin,
+  `A↘`/`A↙` backspin+sidespin, `A→`/`A←` pure sidespin. Serve arrows start
   behind the server's baseline.
 
 ## Target zones

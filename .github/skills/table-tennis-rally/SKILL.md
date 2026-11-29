@@ -22,13 +22,16 @@ Generate single-ball or multi-ball table tennis rally diagrams as `.drawio` file
   Full naming scheme:
   [references/diagram-specs.md](./references/diagram-specs.md).
 - **Arrows**: straight, black, 4px, cell-center to cell-center. In multi-ball rallies
-  each ball is numbered (1, 2, 3, ...) at the arrow start.
-- **Serve (Aufschlag) notation**: the shot label is `A` (Aufschlag) followed by a
-  Unicode arrow pointing in one of 8 directions, or `0` for no spin. The vertical
+  each ball is numbered (1, 2, 3, ...) at the arrow start. Balls that connect the
+  same two cells are spread horizontally with spacing
+  `target cell width / (N + 2)` (numbered layout only; up to 4 per connection).
+  `repeat: n` adds an `n x` suffix to the arrow label.
+- **Serve (Aufschlag) notation**: a serve is labeled `A`; it may be followed by a
+  Unicode arrow pointing in one of 8 directions to indicate the spin. The vertical
   component gives topspin (up) or backspin (down), the horizontal component gives
   sidespin: `↑` topspin, `↓` backspin, `↗`/`↖` topspin+sidespin, `↘`/`↙`
-  backspin+sidespin, `→`/`←` pure sidespin. Example: `A↗` = topspin serve with
-  sidespin. Serve arrows start behind the server's baseline.
+  backspin+sidespin, `→`/`←` pure sidespin. Plain `A` (or `Aufschlag`) is a serve
+  with unspecified spin. Serve arrows start behind the server's baseline.
 - **Sequence styles**: by default one diagram with numbered arrows (`layout: numbered`).
   "per-ball" style (one small diagram per ball, laid out in a row) is supported via
   `layout: per-ball` - see [references/diagram-specs.md](./references/diagram-specs.md).

@@ -1,0 +1,12 @@
+# Exercise 1, merged: the repeating VHT-vs-block cycle along the forehand
+# diagonal - A's topspin (10x) and B's block return (10x) on one connection
+title: VHT gegen Block – Ballwechsel
+balls:
+  - from: A-VH-LANG
+    to: B-VH-LANG
+    shot: VHT
+    repeat: 10
+  - from: B-VH-LANG
+    to: A-VH-LANG
+    shot: VHB
+    repeat: 10
