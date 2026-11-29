@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate a draw.io table tennis rally diagram from a spec file.
 
 Usage:
@@ -31,10 +31,8 @@ PLAIN_SHOTS = {"VH", "RH", "VHT", "VHK", "VHB", "VHS", "RHT", "RHK", "RHB", "RHS
 SERVE_SPINS = {"0", "↑", "↓", "→", "←", "↗", "↘", "↙", "↖"}
 
 ARROW_STYLE = "endArrow=classic;html=1;rounded=0;strokeWidth=4;strokeColor=#000000;"
-LABEL_STYLE = ("edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;"
-               "points=[];fontSize=36;fontColor=#000000;labelBackgroundColor=#ffffff;")
-BADGE_STYLE = ("ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;"
-               "strokeWidth=2;fontSize=16;fontStyle=1;")
+LABEL_TEXT_STYLE = ("text;html=1;align=center;verticalAlign=middle;"
+                   "fontSize=24;fontColor=#000000;")
 TARGET_STYLE = ("rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;"
                 "strokeWidth=3;dashed=0;opacity=70;")
 TITLE_STYLE = "text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;"
@@ -348,30 +346,31 @@ def add_vertex(mxroot, cid, value, style, x, y, w, h):
         "x": fmt(x), "y": fmt(y), "width": fmt(w), "height": fmt(h), "as": "geometry"})
 
 
-def add_edge(mxroot, cid, style, p1, p2, label=None):
+def add_edge(mxroot, cid, style, p1, p2):
     edge = ET.SubElement(mxroot, "mxCell", {
         "id": cid, "value": "", "style": style, "edge": "1", "parent": "1"})
     geo = ET.SubElement(edge, "mxGeometry", {"relative": "1", "as": "geometry"})
     ET.SubElement(geo, "mxPoint", {"x": fmt(p1[0]), "y": fmt(p1[1]), "as": "sourcePoint"})
     ET.SubElement(geo, "mxPoint", {"x": fmt(p2[0]), "y": fmt(p2[1]), "as": "targetPoint"})
-    if label is not None:
-        lcell = ET.SubElement(mxroot, "mxCell", {
-            "id": cid + "-label", "value": label, "style": LABEL_STYLE,
-            "vertex": "1", "connectable": "0", "parent": cid})
-        ET.SubElement(lcell, "mxGeometry", {"x": "0.28", "relative": "1", "as": "geometry"})
     return edge
 
 
-def add_badge(mxroot, cid, number, start, end):
+def add_label(mxroot, cid, text, start, end, side=1):
+    """Place the shot label just past the arrow start, beside the line.
+
+    60 px along the arrow and 56 px to the perpendicular side, so the label
+    sits at the executing player's end of the arrow. `side` flips the
+    perpendicular direction (-1/+1) so labels of parallel offset arrows
+    don't collide.
+    """
     dx, dy = end[0] - start[0], end[1] - start[1]
     length = math.hypot(dx, dy) or 1.0
     ux, uy = dx / length, dy / length
     px, py = -uy, ux
-    # 30 px along the arrow (past the arrowhead at its start) and 24 px
-    # sideways, keeping the badge on the outside of the line.
-    bx = start[0] - ux * 30 + px * 24
-    by = start[1] - uy * 30 + py * 24
-    add_vertex(mxroot, cid, str(number), BADGE_STYLE, bx - 15, by - 15, 30, 30)
+    cx = start[0] + ux * 60 + px * 56 * side
+    cy = start[1] + uy * 60 + py * 56 * side
+    w = max(70, 13 * len(text)) + 14
+    add_vertex(mxroot, cid, text, LABEL_TEXT_STYLE, cx - w / 2, cy - 15, w, 30)
 
 
 def add_target(mxroot, tmpl, cid, pos, dx=0):
@@ -412,11 +411,14 @@ def strip_example_arrow(tmpl):
                 parent.remove(child)
 
 
-def ball_label(shot, ball):
-    text = shot["label"]
+def ball_label(shot, ball, index, total):
+    parts = []
+    if total >= 2:
+        parts.append(f"{index}.")
+    parts.append(shot["label"])
     if ball.get("repeat") and ball["repeat"] > 1:
-        text = f"{text} {ball['repeat']}x"
-    return text
+        parts.append(f"{ball['repeat']}x")
+    return " ".join(parts)
 
 
 def generate_numbered(tmpl, spec, balls, warnings):
@@ -430,10 +432,10 @@ def generate_numbered(tmpl, spec, balls, warnings):
     for i, ball in enumerate(balls, 1):
         start, end, shot = ball_endpoints(tmpl, ball, i, warnings)
         start, end = apply_offset(start, end, offsets[i - 1])
-        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, start, end,
-                 label=ball_label(shot, ball))
-        if len(balls) >= 2:
-            add_badge(root, f"rally-badge-{i}", i, start, end)
+        label_side = -1 if offsets[i - 1] > 0 else 1
+        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, start, end)
+        add_label(root, f"rally-ball-{i}-label", ball_label(shot, ball, i, len(balls)),
+                  start, end, side=label_side)
     tx, ty, tw, th = tmpl.table
     if spec.get("title"):
         add_vertex(root, "rally-title", spec["title"], TITLE_STYLE, tx, 0, tw, 32)
@@ -454,8 +456,9 @@ def generate_per_ball(tmpl, spec, balls, warnings):
             add_target(root, tmpl, f"rally-t{i}-target-{j}", target["cell"], dx=dx)
         start, end, shot = ball_endpoints(tmpl, ball, i, warnings)
         add_edge(root, f"rally-ball-{i}", ARROW_STYLE,
-                 (start[0] + dx, start[1]), (end[0] + dx, end[1]),
-                 label=ball_label(shot, ball))
+                 (start[0] + dx, start[1]), (end[0] + dx, end[1]))
+        add_label(root, f"rally-ball-{i}-label", ball_label(shot, ball, i, len(balls)),
+                  (start[0] + dx, start[1]), (end[0] + dx, end[1]))
         caption = ball.get("caption") or f"Ball {i}"
         add_vertex(root, f"rally-caption-{i}", caption, CAPTION_STYLE,
                    tx + dx, ty + th + 15, tw, 30)

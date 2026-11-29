@@ -21,9 +21,10 @@ Generate single-ball or multi-ball table tennis rally diagrams as `.drawio` file
   **KURZ** = close to the net, **LANG** = close to the table edge, for both players.
   Full naming scheme:
   [references/diagram-specs.md](./references/diagram-specs.md).
-- **Arrows**: straight, black, 4px, cell-center to cell-center. In multi-ball rallies
-  each ball is numbered (1, 2, 3, ...) at the arrow start. Balls that connect the
-  same two cells are spread horizontally with spacing
+- **Arrows**: straight, black, 4px, cell-center to cell-center. With more than one
+  ball, the ball number prefixes the shot label (e.g. `1. VHT 10x`); the combined
+  label sits at the arrow start, beside the executing player. Balls that connect
+  the same two cells are spread horizontally with spacing
   `target cell width / (N + 2)` (numbered layout only; up to 4 per connection).
   `repeat: n` adds an `n x` suffix to the arrow label.
 - **Serve (Aufschlag) notation**: a serve is labeled `A`; it may be followed by a

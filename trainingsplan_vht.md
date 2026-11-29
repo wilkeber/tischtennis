@@ -35,6 +35,10 @@
 
 ### Phase 1 – Technische Feinabstimmung (5 Minuten)
 
+![Aufschlag: Spieler A schlägt aus der Vorhandecke auf die Vorhand-Lang-Position von Spieler B auf](diagrams/vht_gegen_block_aufschlag.svg)
+
+![Ballwechsel: Spieler A spielt 10 Vorhandtopspins von der Vorhand-Lang-Position diagonal auf die Vorhand-Lang-Position von Spieler B, der jeweils mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt](diagrams/vht_gegen_block_ballwechsel.svg)
+
 - Spieler A spielt 10 kontrollierte Vorhandtopspins gegen den Block.
 - Dabei konzentriert er sich auf einen technischen Schwerpunkt.
 - Spieler B achtet auf die Schlagqualität und gibt anschließend eine kurze Rückmeldung.
@@ -49,11 +53,15 @@
 
 ### Phase 2 – Gleichmäßiger Block (5 Minuten)
 
+![Gleichmäßiger Block: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position diagonal auf die Vorhand-Lang-Position von Spieler B, der jeden Ball gleichmäßig mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt](diagrams/vht_gegen_block_gleichmaessig.svg)
+
 - Spieler A spielt möglichst viele Vorhandtopspins hintereinander.
 - Spieler B blockt die Bälle gleichmäßig in dieselbe Richtung zurück.
 - Ziel ist eine möglichst lange und technisch saubere Serie.
 
 ### Phase 3 – Wechselnde Blockrichtung (5 Minuten)
+
+![Wechselnde Blockrichtung: Spieler B blockt den ersten Vorhandtopspin in die Mittel-Lang-Position von Spieler A, der den nächsten Vorhandtopspin aus der Mitte spielt; danach blockt Spieler B auf die Vorhand-Lang-Position zurück](diagrams/vht_gegen_block_wechselnd.svg)
 
 - Spieler B blockt abwechselnd in die Vorhandseite und in die Mitte.
 - Spieler A passt seine Position an und versucht, die Schlagqualität konstant zu halten.
