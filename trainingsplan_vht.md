@@ -68,7 +68,7 @@ Verbesserung einzelner Elemente des vorhandenen Vorhandtopspins und Stabilisieru
 
 ## Übung 2: Vorhandtopspin mit gezielter Platzierung
 
-### Ziel:
+### Ziel
 Verbesserung der Präzision und Kontrolle des Vorhandtopspins sowie der Fähigkeit, die Schlagrichtung bewusst zu verändern.
 
 ### Organisation
@@ -106,7 +106,7 @@ Verbesserung der Präzision und Kontrolle des Vorhandtopspins sowie der Fähigke
 - Die Spieler zählen, wie viele Bälle im jeweiligen Zielbereich gelandet sind.
 - Anschließend werden die Rollen gewechselt, sofern dies noch nicht geschehen ist.
 
-#### Schwerpunkte
+### Schwerpunkte
 
 - Anpassung der Schlagrichtung
 - Kontrolle des Schlägerwinkels
@@ -152,7 +152,7 @@ Verbesserung des Vorhandtopspins bei wechselnden Ballpositionen und unter körpe
 
 ### Phase 4 – Rollenwechsel und kurze Auswertung (2 Minuten)
 
-#### Schwerpunkte
+### Schwerpunkte
 
 - Schnelle seitliche Bewegung
 - Gute Positionierung zum Ball
@@ -200,7 +200,7 @@ Verbesserung des Vorhandtopspins in einer realistischen Spielsituation, insbeson
 - Nach dem Topspin wird der Ballwechsel frei ausgespielt.
 - Ziel ist es, den Vorhandtopspin taktisch sinnvoll einzusetzen.
 
-#### Schwerpunkte
+### Schwerpunkte
 
 - Erkennen eines geeigneten Angriffsballes
 - Gute Vorbereitung nach dem Aufschlag
