@@ -1,0 +1,22 @@
+# Exercise 3, phase 2: B varies the placement more strongly, A adapts
+# quickly - shown as one representative sequence
+title: Beinarbeit – Unregelmäßige Platzierung
+balls:
+  - from: B-RH-LANG
+    to: A-VH-LANG
+    shot: RHB
+  - from: A-VH-LANG
+    to: B-RH-LANG
+    shot: VHT
+  - from: B-RH-LANG
+    to: A-MITTE-LANG
+    shot: RHB
+  - from: A-MITTE-LANG
+    to: B-RH-LANG
+    shot: VHT
+  - from: B-RH-LANG
+    to: A-VH-KURZ
+    shot: RHB
+  - from: A-VH-KURZ
+    to: B-RH-LANG
+    shot: VHT

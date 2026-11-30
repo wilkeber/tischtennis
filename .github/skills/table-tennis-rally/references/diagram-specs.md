@@ -33,7 +33,10 @@ along the same line). The rally is drawn as one continuous path: consecutive
 balls share their node (ball k's end = ball k+1's start). When several path
 nodes fall into the same grid cell, they are spread horizontally with
 spacing `target cell width / (N + 2)` (N = nodes in that cell), so the lines
-of different shots stay distinguishable while remaining connected. More than
+of different shots stay distinguishable while remaining connected. Serve
+start nodes lie behind the baseline; they are assigned to the LANG cell of
+the serving column and take part in that cell's offset computation, so a
+serve and a later ball from the same cell are also separated. More than
 4 nodes in one cell triggers a clutter warning. The generator also warns
 when ball k+1 does not start where ball k ended - if a rally splits
 (e.g. alternative variants in one diagram), prefer the per-ball layout or

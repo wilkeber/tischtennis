@@ -1,0 +1,16 @@
+# Exercise 3, phase 3: B plays faster and irregularly - shown at higher
+# tempo with short and middle balls mixed in
+title: Beinarbeit – Steigerung der Belastung
+balls:
+  - from: B-RH-LANG
+    to: A-MITTE-LANG
+    shot: RHB
+  - from: A-MITTE-LANG
+    to: B-RH-LANG
+    shot: VHT
+  - from: B-RH-LANG
+    to: A-VH-KURZ
+    shot: RHB
+  - from: A-VH-KURZ
+    to: B-RH-LANG
+    shot: VHT

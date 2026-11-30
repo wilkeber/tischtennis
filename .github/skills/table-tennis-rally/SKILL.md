@@ -27,10 +27,10 @@ Generate single-ball or multi-ball table tennis rally diagrams as `.drawio` file
   an arrowhead at its end. Path nodes sharing a grid cell are spread
   horizontally with spacing `target cell width / (N + 2)` so the lines of
   different shots stay distinguishable. The shot label (with ball number
-  prefix when there is more than one ball, e.g. `1. VHT 10x`) sits at the
-  segment start, beside the executing player. `repeat: n` adds an `n x`
-  suffix to the segment label. The generator warns when ball k+1 does not
-  start where ball k ended.
+  prefix when there is more than one ball, e.g. `1. VHT 10x`) is rotated
+  90 degrees and sits at the segment start, beside the executing player.
+  `repeat: n` adds an `n x` suffix to the segment label. The generator warns
+  when ball k+1 does not start where ball k ended.
 - **Serve (Aufschlag) notation**: a serve is labeled `A`; it may be followed by a
   Unicode arrow pointing in one of 8 directions to indicate the spin. The vertical
   component gives topspin (up) or backspin (down), the horizontal component gives

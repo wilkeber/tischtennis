@@ -1,0 +1,12 @@
+# Exercise 4, phase 2: same sequence, third ball attacked parallel
+title: Aufschlagspiel – Parallel
+balls:
+  - from: A-VH-LANG
+    to: B-RH-KURZ
+    shot: A
+  - from: B-RH-KURZ
+    to: A-VH-LANG
+    shot: RHB
+  - from: A-VH-LANG
+    to: B-RH-LANG
+    shot: VHT

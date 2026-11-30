@@ -85,16 +85,22 @@
 
 ### Phase 1 – Diagonal (5 Minuten)
 
+![Diagonal: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position diagonal in den Vorhand-Zielbereich von Spieler B](diagrams/platzierung_diagonal.svg)
+
 - Spieler A spielt Vorhandtopspins diagonal in die Vorhandseite von Spieler B.
 - Spieler B blockt möglichst gleichmäßig zurück.
 - Ziel ist es, mehrere Bälle hintereinander präzise zu platzieren.
 
 ### Phase 2 – Parallel (5 Minuten)
 
+![Parallel: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position parallel in den Rückhand-Zielbereich von Spieler B](diagrams/platzierung_parallel.svg)
+
 - Spieler A versucht, den Vorhandtopspin parallel in die Rückhandseite von Spieler B zu spielen.
 - Dabei soll die Schlagqualität trotz veränderter Schlagrichtung erhalten bleiben.
 
 ### Phase 3 – Wechselnde Platzierung (5 Minuten)
+
+![Wechselnde Platzierung: Spieler A entscheidet selbst zwischen diagonal und parallel; Spieler B blockt abwechselnd auf die Vorhand- und die Mittel-Lang-Position zurück](diagrams/platzierung_wechselnd.svg)
 
 - Spieler B blockt abwechselnd in die Vorhandseite und in die Mitte.
 - Spieler A entscheidet selbst, ob er diagonal oder parallel spielt.
@@ -129,17 +135,23 @@
 
 ### Phase 1 – Vorhand und Mitte (6 Minuten)
 
+![Vorhand und Mitte: Spieler B blockt abwechselnd auf die Vorhand-Lang-Position und die Mittel-Lang-Position von Spieler A, der sich zum Ball bewegt und jeden Ball mit Vorhandtopspin zurückspielt](diagrams/beinarbeit_vh_mitte.svg)
+
 - Spieler B spielt abwechselnd einen Ball in die Vorhandseite und einen Ball in die Mitte.
 - Spieler A bewegt sich zum Ball und spielt jeden Ball mit Vorhandtopspin.
 - Nach jeder Bewegung kehrt Spieler A in die Grundstellung zurück.
 
 ### Phase 2 – Unregelmäßige Platzierung (6 Minuten)
 
+![Unregelmäßige Platzierung: Spieler B variiert die Ballplatzierung stärker – auch kurze Bälle auf die Vorhand-Kurz-Position – und Spieler A passt seine Position schnell an](diagrams/beinarbeit_unregelmaessig.svg)
+
 - Spieler B variiert die Ballplatzierung stärker.
 - Spieler A muss seine Position schnell anpassen.
 - Ziel ist es, möglichst viele Bälle mit hoher Qualität zu spielen.
 
 ### Phase 3 – Steigerung der Belastung (4 Minuten)
+
+![Steigerung der Belastung: Spieler B erhöht das Tempo und spielt unregelmäßig auf Mittel-Lang und Vorhand-Kurz; Spieler A hält die Kontrolle auch bei höherem Tempo](diagrams/beinarbeit_belastung.svg)
 
 - Spieler B erhöht leicht die Geschwindigkeit und spielt die Bälle unregelmäßiger.
 - Spieler A versucht, auch bei höherem Tempo die Kontrolle zu behalten.
@@ -174,17 +186,23 @@
 
 ### Phase 1 – Aufschlag und diagonal angreifen (6 Minuten)
 
+![Aufschlag und diagonal angreifen: Spieler A schlägt kurz auf, Spieler B nimmt mit Rückhand-Block zurück, Spieler A greift den dritten Ball mit Vorhandtopspin diagonal an](diagrams/aufschlagspiel_diagonal.svg)
+
 - Spieler A führt einen kurzen oder halblangen Aufschlag aus.
 - Spieler B nimmt den Aufschlag kontrolliert zurück.
 - Spieler A versucht, den dritten Ball mit Vorhandtopspin diagonal zu spielen.
 
 ### Phase 2 – Aufschlag und parallel angreifen (6 Minuten)
 
+![Aufschlag und parallel angreifen: derselbe Ablauf, der dritte Ball wird mit Vorhandtopspin parallel auf die Rückhand-Lang-Position von Spieler B gespielt](diagrams/aufschlagspiel_parallel.svg)
+
 - Der Ablauf bleibt gleich.
 - Spieler A versucht, den dritten Ball gezielt parallel zu spielen.
 - Dabei soll die Schlagqualität möglichst konstant bleiben.
 
 ### Phase 3 – Freie Platzierung und Ballwechsel (6 Minuten)
+
+![Freie Platzierung: Spieler A entscheidet bei jedem Angriff selbst – nach dem Aufschlag greift er zuerst diagonal in die Vorhand-Ecke von Spieler B an, bekommt den Block zurück und greift dann parallel in die Rückhand-Ecke an](diagrams/aufschlagspiel_frei.svg)
 
 - Spieler A entscheidet selbst, ob er diagonal oder parallel angreift.
 - Nach dem Topspin wird der Ballwechsel frei ausgespielt.

@@ -1,0 +1,16 @@
+# Exercise 3, phase 1: B alternates forehand and middle, A moves to the ball
+# and plays VHT from wherever it arrives, then returns to the ready position
+title: Beinarbeit – Vorhand und Mitte
+balls:
+  - from: B-RH-LANG
+    to: A-VH-LANG
+    shot: RHB
+  - from: A-VH-LANG
+    to: B-RH-LANG
+    shot: VHT
+  - from: B-RH-LANG
+    to: A-MITTE-LANG
+    shot: RHB
+  - from: A-MITTE-LANG
+    to: B-RH-LANG
+    shot: VHT

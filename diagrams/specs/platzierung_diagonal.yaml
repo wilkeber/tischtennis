@@ -1,0 +1,10 @@
+# Exercise 2, phase 1: VHT diagonal into the forehand target zone
+title: Platzierung – Diagonal
+balls:
+  - from: A-VH-LANG
+    to: B-VH-MITTE
+    shot: VHT
+
+targets:
+  - B-VH-MITTE
+  - B-RH-MITTE

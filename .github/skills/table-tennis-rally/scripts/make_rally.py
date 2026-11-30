@@ -33,6 +33,7 @@ SERVE_SPINS = {"0", "↑", "↓", "→", "←", "↗", "↘", "↙", "↖"}
 ARROW_STYLE = "endArrow=classic;html=1;rounded=0;strokeWidth=4;strokeColor=#000000;"
 LABEL_TEXT_STYLE = ("text;html=1;align=center;verticalAlign=middle;"
                    "fontSize=24;fontColor=#000000;")
+LABEL_VTEXT_STYLE = LABEL_TEXT_STYLE + "horizontal=0;"
 TARGET_STYLE = ("rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;"
                 "strokeWidth=3;dashed=0;opacity=70;")
 TITLE_STYLE = "text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;"
@@ -282,19 +283,6 @@ def serve_start(tmpl, player, cx):
     return cx, ty - 30
 
 
-def label_side(prev_dir, cur_dir):
-    """Pick the label side that points away from the previous segment.
-
-    At the start node the previous segment arrives along `prev_dir`; choosing
-    the side via sign(cross x dot) maximises the label's distance from it.
-    """
-    if prev_dir is None:
-        return 1
-    cross = prev_dir[0] * cur_dir[1] - prev_dir[1] * cur_dir[0]
-    dot = prev_dir[0] * cur_dir[0] + prev_dir[1] * cur_dir[1]
-    return 1 if cross * dot > 0 else -1
-
-
 def check_chain(balls, warnings):
     """Warn when the rally path is broken (ball k+1 must start at ball k's end)."""
     prev = None
@@ -334,21 +322,33 @@ def node_cell(tmpl, node):
     return None
 
 
-def compute_node_offsets(tmpl, nodes, warnings):
+def serve_from_cell(tmpl, ball, shot):
+    """Grid cell a serve start node is assigned to for offset purposes.
+
+    The serve start lies behind the baseline; it is assigned to the LANG
+    cell of the serving player's column so it is offset together with any
+    other nodes in that cell.
+    """
+    fp, fs, fd = parse_position(ball["from"], allow_player_only=True)
+    return cell_rect(tmpl, fp, fs, "LANG")[:2]
+
+
+def compute_node_offsets(tmpl, cells, warnings):
     """Horizontal offset per path node, so nodes sharing a cell stay apart.
 
-    All path nodes sitting in the same grid cell (arrivals and the rally
-    start alike) are spread horizontally with spacing cell_width / (N + 2),
-    centred on the cell centre; a single node per cell means no offset.
-    Serve start nodes lie outside the grid and are never offset.
+    `cells` holds one grid-cell key (or None) per path node. All nodes
+    assigned to the same cell are spread horizontally with spacing
+    cell_width / (N + 2), centred on the cell centre; a single node per cell
+    means no offset. Serve start nodes lie behind the baseline but are
+    assigned to their from-cell (the LANG cell of the serving column), so
+    they are offset together with the cell's other nodes.
     """
     by_cell = {}
-    for idx, node in enumerate(nodes):
-        cell = node_cell(tmpl, node)
+    for idx, cell in enumerate(cells):
         if cell is None:
             continue
         by_cell.setdefault(cell, []).append(idx)
-    offsets = [0.0] * len(nodes)
+    offsets = [0.0] * len(cells)
     for (rx, ry), idxs in by_cell.items():
         n = len(idxs)
         if n > 4:
@@ -359,10 +359,7 @@ def compute_node_offsets(tmpl, nodes, warnings):
     return offsets
 
 
-def ball_dir(p1, p2):
-    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
-    length = math.hypot(dx, dy) or 1.0
-    return (dx / length, dy / length)
+
 
 
 # ------------------------------------------------------------ XML generation
@@ -387,22 +384,37 @@ def add_edge(mxroot, cid, style, p1, p2):
     return edge
 
 
-def add_label(mxroot, cid, text, start, end, side=1):
-    """Place the shot label just past the arrow start, beside the line.
+def label_length(text):
+    """Estimated rendered text length in px."""
+    return max(70, 13 * len(text)) + 14
 
-    60 px along the arrow and 56 px to the perpendicular side, so the label
-    sits at the executing player's end of the arrow. `side` flips the
-    perpendicular direction (-1/+1) so labels of parallel offset arrows
-    don't collide.
+
+def title_y(ty, label_data):
+    """Y position for the title: above the table and any top-half label.
+
+    The title always sits at least 45 px above the table top edge; it moves
+    further up only when a rotated top-half label extends above that line.
     """
-    dx, dy = end[0] - start[0], end[1] - start[1]
-    length = math.hypot(dx, dy) or 1.0
-    ux, uy = dx / length, dy / length
-    px, py = -uy, ux
-    cx = start[0] + ux * 60 + px * 56 * side
-    cy = start[1] + uy * 60 + py * 56 * side
-    w = max(70, 13 * len(text)) + 14
-    add_vertex(mxroot, cid, text, LABEL_TEXT_STYLE, cx - w / 2, cy - 15, w, 30)
+    tops = [s[1] - 10 - label_length(t) for _, t, s, b in label_data if not b]
+    y = ty - 45
+    for top in tops:
+        y = min(y, top - 45)
+    return y
+
+
+def add_label(mxroot, cid, text, start, below):
+    """Place the shot label rotated 90 degrees, centered on the start node.
+
+    Bottom-half starts get the label just below the node, top-half starts
+    just above it, so labels stay anchored to the executing player. The box
+    is laid out horizontally (length x 30) and rotated about its centre, so
+    the visual footprint is 30 px wide x length tall, starting 10 px away
+    from the node and extending away from the table.
+    """
+    length = label_length(text)
+    cy = start[1] + 10 + length / 2 if below else start[1] - 10 - length / 2
+    add_vertex(mxroot, cid, text, LABEL_VTEXT_STYLE,
+               start[0] - length / 2, cy - 15, length, 30)
 
 
 def add_target(mxroot, tmpl, cid, pos, dx=0):
@@ -463,24 +475,32 @@ def generate_numbered(tmpl, spec, balls, warnings):
     check_chain(balls, warnings)
     # Build the node chain: one node per ball start, plus the final end node.
     nodes = []
+    cells = []
     for i, ball in enumerate(balls, 1):
         start, end, shot = ball_segment(tmpl, ball, i, warnings)
         nodes.append(start)
+        cells.append(serve_from_cell(tmpl, ball, shot)
+                     if shot["kind"] == "serve" else node_cell(tmpl, start))
     nodes.append(end)
+    cells.append(node_cell(tmpl, end))
     # Offset nodes so several nodes in one cell stay horizontally apart.
-    offsets = compute_node_offsets(tmpl, nodes, warnings)
+    offsets = compute_node_offsets(tmpl, cells, warnings)
     shifted = [(x + dx, y) for (x, y), dx in zip(nodes, offsets)]
-    prev_dir = None
+    net_y = tmpl.net_y
+    label_data = []
     for i, ball in enumerate(balls, 1):
         start, end, shot = ball_segment(tmpl, ball, i, warnings)
         add_edge(root, f"rally-ball-{i}", ARROW_STYLE, shifted[i - 1], shifted[i])
-        cur_dir = ball_dir(start, end)
-        add_label(root, f"rally-ball-{i}-label", ball_label(shot, ball, i, len(balls)),
-                  shifted[i - 1], shifted[i], side=label_side(prev_dir, cur_dir))
-        prev_dir = cur_dir
+        below = shifted[i - 1][1] > net_y
+        label_data.append((f"rally-ball-{i}-label",
+                           ball_label(shot, ball, i, len(balls)),
+                           shifted[i - 1], below))
+    for cid, text, anchor, below in label_data:
+        add_label(root, cid, text, anchor, below)
     tx, ty, tw, th = tmpl.table
     if spec.get("title"):
-        add_vertex(root, "rally-title", spec["title"], TITLE_STYLE, tx, 0, tw, 32)
+        add_vertex(root, "rally-title", spec["title"], TITLE_STYLE,
+                   tx, title_y(ty, label_data), tw, 32)
 
 
 def generate_per_ball(tmpl, spec, balls, warnings):
@@ -490,6 +510,7 @@ def generate_per_ball(tmpl, spec, balls, warnings):
             root.remove(c)
     tx, ty, tw, th = tmpl.table
     pitch = tw + 80
+    label_top = None
     for i, ball in enumerate(balls, 1):
         dx = (i - 1) * pitch
         suffix = f"rally-t{i}-"
@@ -499,14 +520,21 @@ def generate_per_ball(tmpl, spec, balls, warnings):
         start, end, shot = ball_segment(tmpl, ball, i, warnings)
         add_edge(root, f"rally-ball-{i}", ARROW_STYLE,
                  (start[0] + dx, start[1]), (end[0] + dx, end[1]))
-        add_label(root, f"rally-ball-{i}-label", ball_label(shot, ball, i, len(balls)),
-                  (start[0] + dx, start[1]), (end[0] + dx, end[1]))
+        below = start[1] > tmpl.net_y
+        add_label(root, f"rally-ball-{i}-label",
+                  ball_label(shot, ball, i, len(balls)),
+                  (start[0] + dx, start[1]), below)
+        if not below:
+            top = start[1] - 10 - label_length(ball_label(shot, ball, i, len(balls)))
+            label_top = min(label_top, top) if label_top is not None else top
         caption = ball.get("caption") or f"Ball {i}"
         add_vertex(root, f"rally-caption-{i}", caption, CAPTION_STYLE,
                    tx + dx, ty + th + 15, tw, 30)
     if spec.get("title"):
+        # Above the tables (y=0) and any top-half label sticking out.
+        title_top_y = 0 if label_top is None else min(0, label_top - 45)
         add_vertex(root, "rally-title", spec["title"], TITLE_STYLE,
-                   tx, 0, pitch * (len(balls) - 1) + tw, 32)
+                   tx, title_top_y, pitch * (len(balls) - 1) + tw, 32)
     # Grow the page so all tables fit on it in the editor.
     tmpl.model.set("pageWidth", str(int(tx + pitch * (len(balls) - 1) + tw + 80)))
     tmpl.model.set("pageHeight", str(int(ty + th + 125)))

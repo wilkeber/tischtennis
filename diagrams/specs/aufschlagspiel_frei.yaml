@@ -1,0 +1,19 @@
+# Exercise 4, phase 3: A decides freely per attack - shown as one rally:
+# serve, return, diagonal VHT, block back, then the parallel VHT
+title: Aufschlagspiel – Freie Platzierung
+balls:
+  - from: A-VH-LANG
+    to: B-RH-KURZ
+    shot: A
+  - from: B-RH-KURZ
+    to: A-VH-LANG
+    shot: RHB
+  - from: A-VH-LANG
+    to: B-VH-LANG
+    shot: VHT
+  - from: B-VH-LANG
+    to: A-VH-LANG
+    shot: VHB
+  - from: A-VH-LANG
+    to: B-RH-LANG
+    shot: VHT

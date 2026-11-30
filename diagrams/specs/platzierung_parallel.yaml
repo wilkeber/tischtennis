@@ -1,0 +1,10 @@
+# Exercise 2, phase 2: VHT parallel into the backhand target zone
+title: Platzierung – Parallel
+balls:
+  - from: A-VH-LANG
+    to: B-RH-MITTE
+    shot: VHT
+
+targets:
+  - B-VH-MITTE
+  - B-RH-MITTE
