@@ -1,9 +1,14 @@
-# Exercise 2, phase 1: VHT diagonal into the forehand target zone
-title: Platzierung – Diagonal
+# Exercise 2, phase 1: VHT into the forehand target zone, B blocks back -
+# open-ended repetitions (∞) since the rally length is not fixed
 balls:
   - from: A-VH-LANG
     to: B-VH-MITTE
     shot: VHT
+    repeat: ∞
+  - from: B-VH-MITTE
+    to: A-VH-LANG
+    shot: VHB
+    repeat: ∞
 
 targets:
   - B-VH-MITTE

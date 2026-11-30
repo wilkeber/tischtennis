@@ -1,6 +1,5 @@
 # Exercise 2, phase 3: B blocks alternately forehand/middle, A decides
 # diagonal or parallel placement each time
-title: Platzierung – Wechselnde Platzierung
 balls:
   - from: A-VH-LANG
     to: B-VH-MITTE

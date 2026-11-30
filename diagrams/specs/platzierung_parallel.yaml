@@ -1,9 +1,14 @@
-# Exercise 2, phase 2: VHT parallel into the backhand target zone
-title: Platzierung – Parallel
+# Exercise 2, phase 2: VHT parallel into the backhand target zone, B blocks
+# back - open-ended repetitions (∞) since the rally length is not fixed
 balls:
   - from: A-VH-LANG
     to: B-RH-MITTE
     shot: VHT
+    repeat: ∞
+  - from: B-RH-MITTE
+    to: A-VH-LANG
+    shot: VHB
+    repeat: ∞
 
 targets:
   - B-VH-MITTE

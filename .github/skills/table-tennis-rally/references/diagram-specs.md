@@ -10,7 +10,7 @@ anything unusual.
 
 | Key | Required | Meaning |
 |---|---|---|
-| `title` | no | diagram title, shown above the table and used as page name |
+| `title` | no | diagram title, shown above the table and used as page name (omit or leave empty to draw without a title) |
 | `layout` | no | `numbered` (default, one table) or `per-ball` (one table per ball) |
 | `balls` | yes | list of ball entries (see below) |
 | `targets` | no | list of target zones (see below) |
@@ -22,7 +22,7 @@ anything unusual.
 | `from` | yes | position the ball is played **from** (server position for a serve) |
 | `to` | yes | position the ball is played **to** |
 | `shot` | yes | shot abbreviation or serve notation (see below) |
-| `repeat` | no | whole number n; the arrow label gets an `n x` suffix (e.g. `VHT 10x`) |
+| `repeat` | no | whole number n or `∞`; adds an `n x` suffix (e.g. `VHT 10x`) or `∞` alone for open-ended rallies (e.g. `VHB ∞`) |
 | `caption` | no | per-ball layout only: replaces the default `Ball <n>` caption |
 
 Positions are `<player>-<side>-<depth>`. `from` and `to` must be on different

@@ -1,6 +1,5 @@
 # Exercise 4, phase 1: short serve, controlled return, third ball attacked
 # with VHT diagonal
-title: Aufschlagspiel – Diagonal
 balls:
   - from: A-VH-LANG
     to: B-RH-KURZ

@@ -69,7 +69,7 @@ def parse_spec(path):
     spec = {"balls": [], "targets": []}
     section = None
     item = None
-    for lineno, raw in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+    for lineno, raw in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
         line = _strip_comment(raw).rstrip()
         if not line.strip():
             continue
@@ -123,12 +123,16 @@ def validate_spec(spec, warnings):
         if missing:
             raise SpecError(f"ball {i}: missing field(s): {', '.join(sorted(missing))}")
         if "repeat" in ball:
-            try:
-                ball["repeat"] = int(ball["repeat"])
-            except ValueError:
-                raise SpecError(f"ball {i}: repeat must be a whole number")
-            if ball["repeat"] < 1:
-                raise SpecError(f"ball {i}: repeat must be 1 or more")
+            if ball["repeat"] in ("∞", "infinity", "unbegrenzt"):
+                ball["repeat"] = "∞"
+            else:
+                try:
+                    ball["repeat"] = int(ball["repeat"])
+                except ValueError:
+                    raise SpecError(f"ball {i}: repeat must be a whole number "
+                                    f"or '∞'")
+                if ball["repeat"] < 1:
+                    raise SpecError(f"ball {i}: repeat must be 1 or more")
         if ball.get("caption") and layout == "numbered":
             warnings.append(f"ball {i}: caption is only shown in per-ball layout")
     for i, target in enumerate(spec["targets"], 1):
@@ -462,7 +466,9 @@ def ball_label(shot, ball, index, total):
     if total >= 2:
         parts.append(f"{index}.")
     parts.append(shot["label"])
-    if ball.get("repeat") and ball["repeat"] > 1:
+    if ball.get("repeat") == "∞":
+        parts.append("∞")
+    elif isinstance(ball.get("repeat"), int) and ball["repeat"] > 1:
         parts.append(f"{ball['repeat']}x")
     return " ".join(parts)
 
@@ -475,28 +481,44 @@ def generate_numbered(tmpl, spec, balls, warnings):
     for i, target in enumerate(spec["targets"], 1):
         add_target(root, tmpl, f"rally-target-{i}", target["cell"])
     check_chain(balls, warnings)
-    # Build the node chain: one node per ball start, plus the final end node.
-    nodes = []
+    # Collect per-ball segments. Consecutive balls share a node when one
+    # ends where the next starts; other ends get their own node entry, so
+    # disconnected paths (e.g. serve + repeating cycle) render correctly.
+    segs = [ball_segment(tmpl, b, i, warnings)
+            for i, b in enumerate(balls, 1)]
+    entries = []
     cells = []
-    for i, ball in enumerate(balls, 1):
-        start, end, shot = ball_segment(tmpl, ball, i, warnings)
-        nodes.append(start)
-        cells.append(serve_from_cell(tmpl, ball, shot)
+    seg_nodes = []
+    prev_end_pos = None
+    for i, (start, end, shot) in enumerate(segs):
+        s_idx = len(entries)
+        entries.append(start)
+        cells.append(serve_from_cell(tmpl, balls[i], shot)
                      if shot["kind"] == "serve" else node_cell(tmpl, start))
-    nodes.append(end)
-    cells.append(node_cell(tmpl, end))
+        if prev_end_pos == start and seg_nodes:
+            # The previous ball ends exactly at this shared node.
+            seg_nodes[i - 1][1] = s_idx
+        if i + 1 < len(segs) and segs[i + 1][0] == end:
+            e_idx = None  # shared with the next ball's start entry
+        else:
+            e_idx = len(entries)
+            entries.append(end)
+            cells.append(node_cell(tmpl, end))
+        seg_nodes.append([s_idx, e_idx])
+        prev_end_pos = end
     # Offset nodes so several nodes in one cell stay horizontally apart.
     offsets = compute_node_offsets(tmpl, cells, warnings)
-    shifted = [(x + dx, y) for (x, y), dx in zip(nodes, offsets)]
+    shifted = [(x + dx, y) for (x, y), dx in zip(entries, offsets)]
     net_y = tmpl.net_y
     label_data = []
     for i, ball in enumerate(balls, 1):
-        start, end, shot = ball_segment(tmpl, ball, i, warnings)
-        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, shifted[i - 1], shifted[i])
-        below = shifted[i - 1][1] > net_y
+        s_idx, e_idx = seg_nodes[i - 1]
+        shot = segs[i - 1][2]
+        add_edge(root, f"rally-ball-{i}", ARROW_STYLE, shifted[s_idx], shifted[e_idx])
+        below = shifted[s_idx][1] > net_y
         label_data.append((f"rally-ball-{i}-label",
                            ball_label(shot, ball, i, len(balls)),
-                           shifted[i - 1], below))
+                           shifted[s_idx], below))
     for cid, text, anchor, below in label_data:
         add_label(root, cid, text, anchor, below)
     tx, ty, tw, th = tmpl.table
