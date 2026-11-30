@@ -247,6 +247,8 @@ def load_template(path):
     rows = {y + h / 2 for _, y, _, h in rects}
     if len(cols) != 3 or len(rows) != 6:
         raise SpecError(f"{path}: expected a 3x6 cell grid")
+    # Fade the 18 zone boxes out: they are a placement guide, not content.
+    cell_style = (cell_style or "").replace("opacity=20", "opacity=6")
     return Template(tree, (tx, ty, tw, th), rects,
                     table_cell.get("style") or "", cell_style)
 

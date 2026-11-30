@@ -55,10 +55,12 @@ Generate single-ball or multi-ball table tennis rally diagrams as `.drawio` file
    ```
 
    Stdlib only - no packages needed (ask the user before installing anything).
-4. Export SVG with the draw.io CLI (32.7.4). In PowerShell the leading `&` is required:
+4. Export SVG with the draw.io CLI (32.7.4). In PowerShell the leading `&` is required.
+   `-s 0.5` exports at half size (the diagrams are generated large for
+   editability and embed better at ~250 px wide):
 
    ```powershell
-   & "C:\Program Files\draw.io\draw.io.exe" -x -f svg -o diagrams\<name>.svg diagrams\<name>.drawio
+   & "C:\Program Files\draw.io\draw.io.exe" -x -f svg -s 0.5 -o diagrams\<name>.svg diagrams\<name>.drawio
    ```
 
    Verify the SVG file exists after the command returns.

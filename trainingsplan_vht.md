@@ -1,49 +1,47 @@
-# Trainingsplan: Vorhandtopspin (VHT)
+﻿# Trainingsplan: Vorhandtopspin (VHT)
 
-## Allgemeines Aufwärmen (ca. 7 Minuten) *(für jede Einheit gleich)*
+## Allgemeines Aufwärmen (ca. 7 Minuten)
 
 - Lockeres Laufen durch die Halle
 - Seitliche Schritte und kurze Richtungswechsel
 - Mobilisation von Schulter, Handgelenk, Hüfte und Knie
 - Dynamische Rumpfdrehungen zur Vorbereitung der Schlagbewegung
 
-## Einspielen am Tisch (ca. 8 Minuten) *(für jede Einheit gleich)*
+## Einspielen am Tisch (ca. 8 Minuten)
 
 - Die Spieler spielen sich zunächst mit Vorhand- und Rückhandkontern ein.
 - Anschließend wird auf der Vorhandseite mit leichtem Topspin eingespielt.
 - Die Schlaggeschwindigkeit wird langsam gesteigert.
 
-**Schwerpunkte:**
+### Schwerpunkte
 
 - Aktive Beinarbeit
 - Gleichmäßiger Ballkontakt
 - Kontrollierte Schlagbewegung
 
----
+## Übung 1: Vorhandtopspin gegen Block
 
-## Übung: Vorhandtopspin gegen Block
+### Ziel
+Verbesserung einzelner Elemente des vorhandenen Vorhandtopspins und Stabilisierung des Schlages bei mehreren aufeinanderfolgenden Ballkontakten.
 
-**Ziel:** Verbesserung einzelner Elemente des vorhandenen Vorhandtopspins und Stabilisierung des Schlages bei mehreren aufeinanderfolgenden Ballkontakten.
-
-**Organisation:**
+### Organisation
 
 - Die Spieler arbeiten paarweise.
 - Spieler A spielt Vorhandtopspin, Spieler B blockt kontrolliert zurück.
 - Nach jeder Serie werden die Rollen gewechselt.
 
-**Durchführung:**
 
 ### Phase 1 – Technische Feinabstimmung (5 Minuten)
 
-![Aufschlag: Spieler A schlägt aus der Vorhandecke auf die Vorhand-Lang-Position von Spieler B auf](diagrams/vht_gegen_block_aufschlag.svg)
-
-![Ballwechsel: Spieler A spielt 10 Vorhandtopspins von der Vorhand-Lang-Position diagonal auf die Vorhand-Lang-Position von Spieler B, der jeweils mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt](diagrams/vht_gegen_block_ballwechsel.svg)
+| Aufschlag | Ballwechsel |
+|---|---|
+| ![Aufschlag: Spieler A schlägt aus der Vorhandecke auf die Vorhand-Lang-Position von Spieler B auf](diagrams/vht_gegen_block_aufschlag.svg) | ![Ballwechsel: Spieler A spielt 10 Vorhandtopspins von der Vorhand-Lang-Position diagonal auf die Vorhand-Lang-Position von Spieler B, der jeweils mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt](diagrams/vht_gegen_block_ballwechsel.svg) |
 
 - Spieler A spielt 10 kontrollierte Vorhandtopspins gegen den Block.
 - Dabei konzentriert er sich auf einen technischen Schwerpunkt.
 - Spieler B achtet auf die Schlagqualität und gibt anschließend eine kurze Rückmeldung.
 
-**Mögliche Schwerpunkte:**
+#### Mögliche Schwerpunkte
 
 - Treffpunkt vor dem Körper
 - Optimierung des Schlägerwinkels
@@ -68,20 +66,18 @@
 
 **Trainerhinweis:** Es wird jeweils nur ein technischer Schwerpunkt bearbeitet. Die Spieler sollen ihre vorhandene Technik gezielt optimieren und nicht den gesamten Bewegungsablauf neu erlernen.
 
----
+## Übung 2: Vorhandtopspin mit gezielter Platzierung
 
-## Übung: Vorhandtopspin mit gezielter Platzierung
+### Ziel:
+Verbesserung der Präzision und Kontrolle des Vorhandtopspins sowie der Fähigkeit, die Schlagrichtung bewusst zu verändern.
 
-**Ziel:** Verbesserung der Präzision und Kontrolle des Vorhandtopspins sowie der Fähigkeit, die Schlagrichtung bewusst zu verändern.
-
-**Organisation:**
+### Organisation
 
 - Die Spieler arbeiten paarweise.
 - Spieler A spielt Vorhandtopspin, Spieler B blockt zurück.
 - Auf der Tischhälfte von Spieler B werden zwei Zielbereiche festgelegt.
 - Die Zielbereiche können mit kleinen Markierungen oder Klebeband gekennzeichnet werden.
 
-**Durchführung:**
 
 ### Phase 1 – Diagonal (5 Minuten)
 
@@ -110,7 +106,7 @@
 - Die Spieler zählen, wie viele Bälle im jeweiligen Zielbereich gelandet sind.
 - Anschließend werden die Rollen gewechselt, sofern dies noch nicht geschehen ist.
 
-**Schwerpunkte:**
+#### Schwerpunkte
 
 - Anpassung der Schlagrichtung
 - Kontrolle des Schlägerwinkels
@@ -119,19 +115,17 @@
 
 **Erfolgskriterium:** Mindestens 7 von 10 Bällen sollen im vorgegebenen Zielbereich landen.
 
----
+## Übung 3: Vorhandtopspin mit Beinarbeit und wechselnden Ballpositionen
 
-## Übung: Vorhandtopspin mit Beinarbeit und wechselnden Ballpositionen
+### Ziel
+Verbesserung des Vorhandtopspins bei wechselnden Ballpositionen und unter körperlicher Belastung.
 
-**Ziel:** Verbesserung des Vorhandtopspins bei wechselnden Ballpositionen und unter körperlicher Belastung.
-
-**Organisation:**
+### Organisation
 
 - Die Spieler arbeiten paarweise.
 - Spieler A spielt Vorhandtopspin.
 - Spieler B spielt die Bälle kontrolliert in die Vorhandseite und in die Mitte.
 
-**Durchführung:**
 
 ### Phase 1 – Vorhand und Mitte (6 Minuten)
 
@@ -158,7 +152,7 @@
 
 ### Phase 4 – Rollenwechsel und kurze Auswertung (2 Minuten)
 
-**Schwerpunkte:**
+#### Schwerpunkte
 
 - Schnelle seitliche Bewegung
 - Gute Positionierung zum Ball
@@ -168,13 +162,12 @@
 
 **Trainerhinweis:** Die Spieler sollen nicht nur möglichst viele Bälle erreichen, sondern auf eine gute Position zum Ball achten. Eine saubere Bewegung ermöglicht einen stabileren und kontrollierteren Vorhandtopspin.
 
----
+## Übung 4: Vorhandtopspin aus dem Aufschlagspiel
 
-## Übung: Vorhandtopspin aus dem Aufschlagspiel
+### Ziel
+Verbesserung des Vorhandtopspins in einer realistischen Spielsituation, insbesondere beim dritten Ball nach dem eigenen Aufschlag.
 
-**Ziel:** Verbesserung des Vorhandtopspins in einer realistischen Spielsituation, insbesondere beim dritten Ball nach dem eigenen Aufschlag.
-
-**Organisation:**
+### Organisation
 
 - Die Spieler arbeiten paarweise.
 - Spieler A schlägt auf.
@@ -182,7 +175,6 @@
 - Spieler A versucht, den dritten Ball mit Vorhandtopspin anzugreifen.
 - Nach einer Serie werden die Rollen getauscht.
 
-**Durchführung:**
 
 ### Phase 1 – Aufschlag und diagonal angreifen (6 Minuten)
 
@@ -208,7 +200,7 @@
 - Nach dem Topspin wird der Ballwechsel frei ausgespielt.
 - Ziel ist es, den Vorhandtopspin taktisch sinnvoll einzusetzen.
 
-**Schwerpunkte:**
+#### Schwerpunkte
 
 - Erkennen eines geeigneten Angriffsballes
 - Gute Vorbereitung nach dem Aufschlag
@@ -218,34 +210,31 @@
 
 **Steigerung:** Spieler B variiert die Rückschläge, sodass Spieler A nicht immer denselben Ball erhält.
 
----
+## Übung 5: Wettkampfnahes Abschlussspiel
 
-## Übung: Wettkampfnahes Abschlussspiel
+### Ziel
+Übertragung der Trainingsinhalte in den Wettkampf.
 
-**Ziel:** Übertragung der Trainingsinhalte in den Wettkampf.
-
-**Organisation:**
+### Organisation
 
 - Die Spieler spielen paarweise kurze Sätze bis 5 Punkte.
 - Bei mehreren Tischen wird nach jeder Runde der Gegner gewechselt.
 - Der Trainer beobachtet, ob die Spieler die Trainingsschwerpunkte umsetzen.
 
-**Zusatzregel:**
+### Zusatzregel
 
-> Ein Punkt zählt doppelt, wenn der Spieler den Ballwechsel durch einen gezielten und qualitativ hochwertigen Vorhandtopspin vorbereitet oder direkt gewinnt.
+- Ein Punkt zählt doppelt, wenn der Spieler den Ballwechsel durch einen gezielten und qualitativ hochwertigen Vorhandtopspin vorbereitet oder direkt gewinnt.
 
-**Schwerpunkte:**
+### Schwerpunkte
 
 - Technische Stabilität unter Wettkampfbedingungen
 - Taktische Entscheidung
 - Platzierung und Rotation
 - Selbstständige Umsetzung der Trainingsziele
 
----
-
 ## Reflexion
 
-**Mögliche Fragen:**
+### Mögliche Fragen
 
 - Welche technische Verbesserung war heute besonders erfolgreich?
 - Bei welcher Übung war der Vorhandtopspin am sichersten?
