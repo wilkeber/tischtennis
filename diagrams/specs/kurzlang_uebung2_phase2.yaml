@@ -1,0 +1,6 @@
+# Uebung 2, Phase 2: 10 short backhand backspin serves
+balls:
+  - from: A-RH-LANG
+    to: B-VH-KURZ
+    shot: A↓
+    repeat: 10

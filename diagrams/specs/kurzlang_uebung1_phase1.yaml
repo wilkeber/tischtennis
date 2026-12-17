@@ -1,0 +1,18 @@
+# Uebung 1, Phase 1: links-rechts
+# A serves empty (no-spin) to the middle, B opens with VHT to A's middle,
+# A blocks alternately to B's forehand and middle; the cycle repeats
+balls:
+  - from: A
+    to: B-MITTE-LANG
+    shot: A0
+  - from: B-MITTE-LANG
+    to: A-MITTE-LANG
+    shot: VHT
+  - from: A-MITTE-LANG
+    to: B-VH-LANG
+    shot: Block
+    repeat: ∞
+  - from: B-VH-LANG
+    to: A-MITTE-LANG
+    shot: VHT
+    repeat: ∞

@@ -1,0 +1,16 @@
+# Uebung 3, Phase 2: start VA↓
+# A serves short to B's backhand, B returns with a high RHS, A pushes
+# long to B's forehand, B VHT from middle distance
+balls:
+  - from: A-VH-LANG
+    to: B-RH-KURZ
+    shot: A↓
+  - from: B-RH-KURZ
+    to: A-MITTE-MITTE
+    shot: RHS
+  - from: A-MITTE-MITTE
+    to: B-VH-LANG
+    shot: VHS
+  - from: B-VH-LANG
+    to: A-RH-LANG
+    shot: VHT

@@ -1,0 +1,26 @@
+# Uebung 1, Phase 2: Box
+# A plays on middle forehand, B VHT from close to the table, A on long
+# forehand, B VHT from middle distance, A on long middle, B VHT from
+# middle distance, A on middle forehand, B VHT from close to the table
+balls:
+  - from: A-MITTE-MITTE
+    to: B-VH-KURZ
+    shot: VHT
+  - from: B-VH-KURZ
+    to: A-MITTE-MITTE
+    shot: VHT
+  - from: A-MITTE-MITTE
+    to: B-VH-LANG
+    shot: VHT
+  - from: B-VH-LANG
+    to: A-MITTE-MITTE
+    shot: VHT
+  - from: A-MITTE-MITTE
+    to: B-MITTE-LANG
+    shot: VHT
+  - from: B-MITTE-LANG
+    to: A-MITTE-MITTE
+    shot: VHT
+  - from: A-MITTE-MITTE
+    to: B-MITTE-KURZ
+    shot: VHT

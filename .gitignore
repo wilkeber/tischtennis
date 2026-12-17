@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Office documents (source .docx and exported .pdf stay local)
+*.pdf
+*.docx
+.~lock.*#
+
+# Editor
+.vscode/

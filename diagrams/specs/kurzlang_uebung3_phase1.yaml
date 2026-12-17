@@ -1,0 +1,14 @@
+# Uebung 3, Phase 1: start RA↓
+balls:
+  - from: A-RH-LANG
+    to: B-VH-KURZ
+    shot: A↓
+  - from: B-VH-KURZ
+    to: A-MITTE-MITTE
+    shot: VHS
+  - from: A-MITTE-MITTE
+    to: B-VH-LANG
+    shot: VHS
+  - from: B-VH-LANG
+    to: A-VH-LANG
+    shot: VHT

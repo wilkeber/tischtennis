@@ -1,0 +1,21 @@
+# Uebung 3, Phase 4: freier Anfang - like phase 1, but played
+# without interruption until an error occurs
+balls:
+  - from: A-RH-LANG
+    to: B-VH-KURZ
+    shot: A↓
+  - from: B-VH-KURZ
+    to: A-MITTE-MITTE
+    shot: VHS
+  - from: A-MITTE-MITTE
+    to: B-VH-LANG
+    shot: VHS
+    repeat: ∞
+  - from: B-VH-LANG
+    to: A-VH-LANG
+    shot: VHT
+    repeat: ∞
+  - from: A-VH-LANG
+    to: B-MITTE-KURZ
+    shot: VHS
+    repeat: ∞
