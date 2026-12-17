@@ -63,6 +63,13 @@ Generate single-ball or multi-ball table tennis rally diagrams as `.drawio` file
    & "C:\Program Files\draw.io\draw.io.exe" -x -f svg -s 0.5 -o diagrams\<name>.svg diagrams\<name>.drawio
    ```
 
+   Then rotate the export 90 degrees clockwise so the portrait diagram displays
+   landscape in the training plan (idempotent; the `.drawio` stays unrotated):
+
+   ```powershell
+   C:\Users\Pablo\pyenvs\office3.15\Scripts\python.exe .github\skills\table-tennis-rally\scripts\rotate_svg.py diagrams\<name>.svg
+   ```
+
    Verify the SVG file exists after the command returns.
 5. Embed the SVG in the training plan with a relative link, e.g.
    `![Rally](../diagrams/<name>.svg)`. Keep the surrounding training text in German.

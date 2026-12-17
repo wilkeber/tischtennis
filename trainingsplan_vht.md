@@ -35,7 +35,15 @@ Verbesserung einzelner Elemente des vorhandenen Vorhandtopspins und Stabilisieru
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler A spielt 10 kontrollierte Vorhandtopspins gegen den Block.<br>- Dabei konzentriert er sich auf einen technischen Schwerpunkt.<br>- Spieler B achtet auf die Schlagqualität und gibt anschließend eine kurze Rückmeldung.<br><br>**Mögliche Schwerpunkte:**<br>- Treffpunkt vor dem Körper<br>- Optimierung des Schlägerwinkels<br>- Beschleunigung des Schlägers durch den Ball<br>- Aktive Unterstützung durch Hüfte und Oberkörper<br>- Schnelle Rückkehr in die Grundstellung | ![Aufschlag und Ballwechsel: Spieler A schlägt aus der Vorhandecke auf, Spieler B blockt 10-mal mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurück, und Spieler A greift mit 10 Vorhandtopspins diagonal auf die Vorhand-Lang-Position von Spieler B an](diagrams/vht_gegen_block_aufschlag_ballwechsel.svg) |
+| - Spieler A spielt 10 kontrollierte Vorhandtopspins gegen den Block.<br>- Dabei konzentriert er sich auf einen technischen Schwerpunkt.<br>- Spieler B achtet auf die Schlagqualität und gibt anschließend eine kurze Rückmeldung.<br> | ![Aufschlag und Ballwechsel: Spieler A schlägt aus der Vorhandecke auf, Spieler B blockt 10-mal mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurück, und Spieler A greift mit 10 Vorhandtopspins diagonal auf die Vorhand-Lang-Position von Spieler B an](diagrams/vht_gegen_block_aufschlag_ballwechsel.svg) |
+
+#### Mögliche Schwerpunkte
+
+- Treffpunkt vor dem Körper
+- Optimierung des Schlägerwinkels
+- Beschleunigung des Schlägers durch den Ball
+- Aktive Unterstützung durch Hüfte und Oberkörper
+- Schnelle Rückkehr in die Grundstellung
 
 ### Phase 2 – Gleichmäßiger Block (5 Minuten)
 
