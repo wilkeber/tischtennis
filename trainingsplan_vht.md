@@ -35,7 +35,7 @@ Verbesserung einzelner Elemente des vorhandenen Vorhandtopspins und Stabilisieru
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler A spielt 10 kontrollierte Vorhandtopspins gegen den Block.<br>- Dabei konzentriert er sich auf einen technischen Schwerpunkt.<br>- Spieler B achtet auf die Schlagqualität und gibt anschließend eine kurze Rückmeldung.<br> | ![Aufschlag und Ballwechsel: Spieler A schlägt aus der Vorhandecke auf, Spieler B blockt 10-mal mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurück, und Spieler A greift mit 10 Vorhandtopspins diagonal auf die Vorhand-Lang-Position von Spieler B an](diagrams/diagrams/vht_gegen_block_aufschlag_ballwechsel.svg) |
+| - Spieler A spielt 10 kontrollierte Vorhandtopspins gegen den Block.<br>- Dabei konzentriert er sich auf einen technischen Schwerpunkt.<br>- Spieler B achtet auf die Schlagqualität und gibt anschließend eine kurze Rückmeldung.<br> | ![Aufschlag und Ballwechsel: Spieler A schlägt aus der Vorhandecke auf, Spieler B blockt 10-mal mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurück, und Spieler A greift mit 10 Vorhandtopspins diagonal auf die Vorhand-Lang-Position von Spieler B an](diagrams/vht_gegen_block_aufschlag_ballwechsel.svg) |
 
 #### Mögliche Schwerpunkte
 
@@ -49,13 +49,13 @@ Verbesserung einzelner Elemente des vorhandenen Vorhandtopspins und Stabilisieru
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler A spielt möglichst viele Vorhandtopspins hintereinander.<br>- Spieler B blockt die Bälle gleichmäßig in dieselbe Richtung zurück.<br>- Ziel ist eine möglichst lange und technisch saubere Serie. | ![Gleichmäßiger Block: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position diagonal auf die Vorhand-Lang-Position von Spieler B, der jeden Ball gleichmäßig mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt](diagrams/diagrams/vht_gegen_block_gleichmaessig.svg) |
+| - Spieler A spielt möglichst viele Vorhandtopspins hintereinander.<br>- Spieler B blockt die Bälle gleichmäßig in dieselbe Richtung zurück.<br>- Ziel ist eine möglichst lange und technisch saubere Serie. | ![Gleichmäßiger Block: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position diagonal auf die Vorhand-Lang-Position von Spieler B, der jeden Ball gleichmäßig mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt](diagrams/vht_gegen_block_gleichmaessig.svg) |
 
 ### Phase 3 – Wechselnde Blockrichtung (5 Minuten)
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler B blockt abwechselnd in die Vorhandseite und in die Mitte.<br>- Spieler A passt seine Position an und versucht, die Schlagqualität konstant zu halten. | ![Wechselnde Blockrichtung: Spieler B blockt den ersten Vorhandtopspin in die Mittel-Lang-Position von Spieler A, der den nächsten Vorhandtopspin aus der Mitte spielt; danach blockt Spieler B auf die Vorhand-Lang-Position zurück](diagrams/diagrams/vht_gegen_block_wechselnd.svg) |
+| - Spieler B blockt abwechselnd in die Vorhandseite und in die Mitte.<br>- Spieler A passt seine Position an und versucht, die Schlagqualität konstant zu halten. | ![Wechselnde Blockrichtung: Spieler B blockt den ersten Vorhandtopspin in die Mittel-Lang-Position von Spieler A, der den nächsten Vorhandtopspin aus der Mitte spielt; danach blockt Spieler B auf die Vorhand-Lang-Position zurück](diagrams/vht_gegen_block_wechselnd.svg) |
 
 **Trainerhinweis:** Es wird jeweils nur ein technischer Schwerpunkt bearbeitet. Die Spieler sollen ihre vorhandene Technik gezielt optimieren und nicht den gesamten Bewegungsablauf neu erlernen.
 
@@ -76,19 +76,19 @@ Verbesserung der Präzision und Kontrolle des Vorhandtopspins sowie der Fähigke
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler A spielt Vorhandtopspins diagonal in die Vorhandseite von Spieler B.<br>- Spieler B blockt möglichst gleichmäßig zurück.<br>- Ziel ist es, mehrere Bälle hintereinander präzise zu platzieren. | ![Diagonal: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position diagonal in den Vorhand-Zielbereich von Spieler B, der mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt – so lange wie möglich](diagrams/diagrams/platzierung_diagonal.svg) |
+| - Spieler A spielt Vorhandtopspins diagonal in die Vorhandseite von Spieler B.<br>- Spieler B blockt möglichst gleichmäßig zurück.<br>- Ziel ist es, mehrere Bälle hintereinander präzise zu platzieren. | ![Diagonal: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position diagonal in den Vorhand-Zielbereich von Spieler B, der mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt – so lange wie möglich](diagrams/platzierung_diagonal.svg) |
 
 ### Phase 2 – Parallel (5 Minuten)
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler A versucht, den Vorhandtopspin parallel in die Rückhandseite von Spieler B zu spielen.<br>- Dabei soll die Schlagqualität trotz veränderter Schlagrichtung erhalten bleiben. | ![Parallel: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position parallel in den Rückhand-Zielbereich von Spieler B, der mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt – so lange wie möglich](diagrams/diagrams/platzierung_parallel.svg) |
+| - Spieler A versucht, den Vorhandtopspin parallel in die Rückhandseite von Spieler B zu spielen.<br>- Dabei soll die Schlagqualität trotz veränderter Schlagrichtung erhalten bleiben. | ![Parallel: Spieler A spielt Vorhandtopspins von der Vorhand-Lang-Position parallel in den Rückhand-Zielbereich von Spieler B, der mit Vorhand-Block auf die Vorhand-Lang-Position von Spieler A zurückblockt – so lange wie möglich](diagrams/platzierung_parallel.svg) |
 
 ### Phase 3 – Wechselnde Platzierung (5 Minuten)
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler B blockt abwechselnd in die Vorhandseite und in die Mitte.<br>- Spieler A entscheidet selbst, ob er diagonal oder parallel spielt. | ![Wechselnde Platzierung: Spieler A entscheidet selbst zwischen diagonal und parallel; Spieler B blockt abwechselnd auf die Vorhand- und die Mittel-Lang-Position zurück](diagrams/diagrams/platzierung_wechselnd.svg) |
+| - Spieler B blockt abwechselnd in die Vorhandseite und in die Mitte.<br>- Spieler A entscheidet selbst, ob er diagonal oder parallel spielt. | ![Wechselnde Platzierung: Spieler A entscheidet selbst zwischen diagonal und parallel; Spieler B blockt abwechselnd auf die Vorhand- und die Mittel-Lang-Position zurück](diagrams/platzierung_wechselnd.svg) |
 
 ### Phase 4 – Auswertung (2 Minuten)
 
@@ -120,7 +120,7 @@ Verbesserung des Vorhandtopspins bei wechselnden Ballpositionen und unter körpe
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler B spielt abwechselnd einen Ball in die Vorhandseite und einen Ball in die Mitte.<br>- Spieler A bewegt sich zum Ball und spielt jeden Ball mit Vorhandtopspin.<br>- Nach jeder Bewegung kehrt Spieler A in die Grundstellung zurück. | ![Vorhand und Mitte: Spieler B blockt abwechselnd auf die Vorhand-Lang-Position und die Mittel-Lang-Position von Spieler A, der sich zum Ball bewegt und jeden Ball mit Vorhandtopspin zurückspielt](diagrams/diagrams/beinarbeit_vh_mitte.svg) |
+| - Spieler B spielt abwechselnd einen Ball in die Vorhandseite und einen Ball in die Mitte.<br>- Spieler A bewegt sich zum Ball und spielt jeden Ball mit Vorhandtopspin.<br>- Nach jeder Bewegung kehrt Spieler A in die Grundstellung zurück. | ![Vorhand und Mitte: Spieler B blockt abwechselnd auf die Vorhand-Lang-Position und die Mittel-Lang-Position von Spieler A, der sich zum Ball bewegt und jeden Ball mit Vorhandtopspin zurückspielt](diagrams/beinarbeit_vh_mitte.svg) |
 
 ### Phase 2 – Unregelmäßige Platzierung (6 Minuten)
 
@@ -164,19 +164,19 @@ Verbesserung des Vorhandtopspins in einer realistischen Spielsituation, insbeson
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler A führt einen kurzen oder halblangen Aufschlag aus.<br>- Spieler B nimmt den Aufschlag kontrolliert zurück.<br>- Spieler A versucht, den dritten Ball mit Vorhandtopspin diagonal zu spielen. | ![Aufschlag und diagonal angreifen: Spieler A schlägt kurz auf, Spieler B nimmt mit Rückhand-Block zurück, Spieler A greift den dritten Ball mit Vorhandtopspin diagonal an](diagrams/diagrams/aufschlagspiel_diagonal.svg) |
+| - Spieler A führt einen kurzen oder halblangen Aufschlag aus.<br>- Spieler B nimmt den Aufschlag kontrolliert zurück.<br>- Spieler A versucht, den dritten Ball mit Vorhandtopspin diagonal zu spielen. | ![Aufschlag und diagonal angreifen: Spieler A schlägt kurz auf, Spieler B nimmt mit Rückhand-Block zurück, Spieler A greift den dritten Ball mit Vorhandtopspin diagonal an](diagrams/aufschlagspiel_diagonal.svg) |
 
 ### Phase 2 – Aufschlag und parallel angreifen (6 Minuten)
 
 | Beschreibung | Bild |
 |---|---|
-| - Der Ablauf bleibt gleich.<br>- Spieler A versucht, den dritten Ball gezielt parallel zu spielen.<br>- Dabei soll die Schlagqualität möglichst konstant bleiben. | ![Aufschlag und parallel angreifen: derselbe Ablauf, der dritte Ball wird mit Vorhandtopspin parallel auf die Rückhand-Lang-Position von Spieler B gespielt](diagrams/diagrams/aufschlagspiel_parallel.svg) |
+| - Der Ablauf bleibt gleich.<br>- Spieler A versucht, den dritten Ball gezielt parallel zu spielen.<br>- Dabei soll die Schlagqualität möglichst konstant bleiben. | ![Aufschlag und parallel angreifen: derselbe Ablauf, der dritte Ball wird mit Vorhandtopspin parallel auf die Rückhand-Lang-Position von Spieler B gespielt](diagrams/aufschlagspiel_parallel.svg) |
 
 ### Phase 3 – Freie Platzierung und Ballwechsel (6 Minuten)
 
 | Beschreibung | Bild |
 |---|---|
-| - Spieler A entscheidet selbst, ob er diagonal oder parallel angreift.<br>- Nach dem Topspin wird der Ballwechsel frei ausgespielt.<br>- Ziel ist es, den Vorhandtopspin taktisch sinnvoll einzusetzen. | ![Freie Platzierung: Spieler A entscheidet bei jedem Angriff selbst – nach dem Aufschlag greift er zuerst diagonal in die Vorhand-Ecke von Spieler B an, bekommt den Block zurück und greift dann parallel in die Rückhand-Ecke an](diagrams/diagrams/aufschlagspiel_frei.svg) |
+| - Spieler A entscheidet selbst, ob er diagonal oder parallel angreift.<br>- Nach dem Topspin wird der Ballwechsel frei ausgespielt.<br>- Ziel ist es, den Vorhandtopspin taktisch sinnvoll einzusetzen. | ![Freie Platzierung: Spieler A entscheidet bei jedem Angriff selbst – nach dem Aufschlag greift er zuerst diagonal in die Vorhand-Ecke von Spieler B an, bekommt den Block zurück und greift dann parallel in die Rückhand-Ecke an](diagrams/aufschlagspiel_frei.svg) |
 
 ### Schwerpunkte
 

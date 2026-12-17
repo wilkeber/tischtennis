@@ -38,7 +38,7 @@ Wiederholung einer letzten Trainingseinheit um den Block/Konter kontrolliert zu 
 - Spieler\*in B spielt VHT auf die Mitte und passt die Position an und versucht die Schlagqualität konstant zu halten.
 - Ablauf: A leere Angabe auf Mitte, B VHT auf Mitte, A Block auf Vorhand, B VHT auf Mitte, ...
 
-![Kurz-Lang Übung 1, Phase 1](diagrams/diagrams/kurzlang_uebung1_phase1.svg)
+![Kurz-Lang Übung 1, Phase 1](diagrams/kurzlang_uebung1_phase1.svg)
 
 ### Phase 2 - Box (8 Minuten)
 
@@ -46,7 +46,7 @@ Wiederholung einer letzten Trainingseinheit um den Block/Konter kontrolliert zu 
 - Spieler\*in A folgt dem Viereck
 - Der Ablauf ist somit: A spielt auf mittlere Vorhand, B VHT aus Tischnähe, A auf lange Vorhand, B VHT von mittlerer Distanz, A spielt auf lange Mitte, B VHT von mittlerer Distanz, A auf mittlere Mitte, B VHT aus Tischnähe
 
-![Kurz-Lang Übung 1, Phase 2](diagrams/diagrams/kurzlang_uebung1_phase2.svg)
+![Kurz-Lang Übung 1, Phase 2](diagrams/kurzlang_uebung1_phase2.svg)
 
 ## Partner*innenwechsel
 Die Spieler rotieren eine Platte nach links.
@@ -68,7 +68,7 @@ Die erste Übung ist eine Vorbereitung für die Folgenden. Die kurzen Unterschni
 - Spieler\*in B verfolgt die Angabe genau und ruft vor dem ersten Aufsetzen des Balles aus, ob dieser ein- oder zweimal auf der Platte aufsetzen wird. Ausserdem faengt B die Baelle direkt auf und sammelt diese, sodass im Anschluss direkt gewechselt werden kann.
 - Dies wird abwechselnd wiederholt bis die Zeit vorbei ist
 
-![Kurz-Lang Übung 2, Phase 1](diagrams/diagrams/kurzlang_uebung2_phase1.svg)
+![Kurz-Lang Übung 2, Phase 1](diagrams/kurzlang_uebung2_phase1.svg)
 
 ### Phase 2 – Rückhand (7 Minuten)
 
@@ -76,7 +76,7 @@ Die erste Übung ist eine Vorbereitung für die Folgenden. Die kurzen Unterschni
 - Spieler\*in B verfolgt die Angabe genau und ruft vor dem ersten Aufsetzen des Balles aus, ob dieser ein- oder zweimal auf der Platte aufsetzen wird. Ausserdem faengt B die Baelle direkt auf und sammelt diese, sodass im Anschluss direkt gewechselt werden kann.
 - Dies wird abwechselnd wiederholt bis die Zeit vorbei ist
 
-![Kurz-Lang Übung 2, Phase 2](diagrams/diagrams/kurzlang_uebung2_phase2.svg)
+![Kurz-Lang Übung 2, Phase 2](diagrams/kurzlang_uebung2_phase2.svg)
 
 #### Mögliche Schwerpunkte (beide Phasen)
 
@@ -109,7 +109,7 @@ Die Spieler rotieren eine Platte nach links.
 - Spieler\*in B VHT aus mittlerer Distanz
 - Abbruch und Wiederholung
 
-![Kurz-Lang Übung 3, Phase 1](diagrams/diagrams/kurzlang_uebung3_phase1.svg)
+![Kurz-Lang Übung 3, Phase 1](diagrams/kurzlang_uebung3_phase1.svg)
 
 Rollenwechsel bei Ankündigung der Trainer\*in.
 
@@ -120,7 +120,7 @@ Rollenwechsel bei Ankündigung der Trainer\*in.
 - Spieler\*in B VHT aus mittlerer Distanz
 - Abbruch und Wiederholung
 
-![Kurz-Lang Übung 3, Phase 2](diagrams/diagrams/kurzlang_uebung3_phase2.svg)
+![Kurz-Lang Übung 3, Phase 2](diagrams/kurzlang_uebung3_phase2.svg)
 
 Rollenwechsel bei Ankündigung der Trainer\*in.
 
@@ -133,7 +133,7 @@ Die Spieler rotieren eine Platte nach links.
 - Spieler\*in A versucht dabei die Tiefe zu kontrollieren
 - Spieler\*in B bewegt sich in der Tiefe und spielt kontrolliert einfache Bälle zurück
 
-![Kurz-Lang Übung 3, Phase 4](diagrams/diagrams/kurzlang_uebung3_phase4.svg)
+![Kurz-Lang Übung 3, Phase 4](diagrams/kurzlang_uebung3_phase4.svg)
 
 Rollenwechsel bei Ankündigung der Trainer\*in.
 
